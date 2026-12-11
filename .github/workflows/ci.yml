@@ -16,5 +16,5 @@ jobs:
       - name: Verify files and check syntax
         run: |
           ls -la
-          node --check Login.js
+          node --check login.js
           echo "All checks passed successfully!"
