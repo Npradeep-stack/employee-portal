@@ -1,1 +1,20 @@
+name: Client Portal CI Pipeline
 
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  code-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Verify files and check syntax
+        run: |
+          ls -la
+          node --check Login.js
+          echo "All checks passed successfully!"
